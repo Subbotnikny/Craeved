@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Краеведческая викторина — Алматы</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">Алматы<span class="accent">Quiz</span></div>
+      <nav class="nav">
+        <a href="#quiz">Викторина</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#about">О проекте</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" style="background-image: url('https://source.unsplash.com/1600x900/?mountains,tianshan');"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <h1>Краеведческая викторина по Алматы</h1>
+        <p class="lead">Проверь свои знания о природе, климате и городском озеленении Алматы.</p>
+        <div class="hero-actions">
+          <button id="startBtn" class="btn primary">Начать викторину</button>
+          <a href="#gallery" class="btn ghost">Посмотреть галерею</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="quiz-section container">
+      <div class="quiz-card glass">
+        <div id="progress" class="progress">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div id="questionWrap" class="question-wrap">
+          <h2 id="questionTitle">Вопрос</h2>
+          <ul id="answers" class="answers"></ul>
+        </div>
+        <div class="quiz-actions">
+          <button id="nextBtn" class="btn primary" disabled>Дальше</button>
+          <button id="restartBtn" class="btn" style="display:none">Пройти снова</button>
+        </div>
+      </div>
+
+      <aside class="score-card glass">
+        <h3>Результат</h3>
+        <p>Вопросы: <span id="total">0</span></p>
+        <p>Правильно: <span id="correct">0</span></p>
+        <p>Процент: <span id="percent">0%</span></p>
+      </aside>
+    </section>
+
+    <section id="gallery" class="gallery container">
+      <h2>Галерея: горы, озеро Алаколь, животные и растения Алматы</h2>
+      <div class="grid">
+        <figure>
+          <img src="https://source.unsplash.com/800x600/?mountains" alt="Горы">
+          <figcaption>Горы вокруг Алматы</figcaption>
+        </figure>
+        <figure>
+          <img src="https://source.unsplash.com/800x600/?lake" alt="Озеро">
+          <figcaption>Озеро (вдохновлено Алаколем)</figcaption>
+        </figure>
+        <figure>
+          <img src="https://source.unsplash.com/800x600/?snow-leopard" alt="Снежный барс">
+          <figcaption>Снежный барс — символ дикой природы региона</figcaption>
+        </figure>
+        <figure>
+          <img src="https://source.unsplash.com/800x600/?trees,alley" alt="Скверы и аллеи">
+          <figcaption>Скверы и аллеи деревьев в городе</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="about" class="about container">
+      <h2>О проекте</h2>
+      <p>Небольшая интерактивная викторина для уроков краеведения. Дизайн вдохновлён современными тёмными игровыми и социальными платформами: тёмный фон, акценты и "glass" карточки.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 Краеведческая викторина — Алматы. Изображения загружаются с Unsplash.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

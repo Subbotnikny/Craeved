@@ -1,0 +1,476 @@
+/* Основные стили: тёмная тема, стеклянные карточки, акценты */
+:root {
+  --bg: #0b0f14;
+  --card: #0f1720bb;
+  --glass: #0f1720b3;
+  --accent: #00e0ff;
+  --accent-2: #7b61ff;
+  --muted: #97a0ad;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(180deg, #07080a 0%, #0b0f14 100%);
+  color: #e6eef6;
+  scroll-behavior: smooth;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Хедер */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, rgba(7, 9, 10, 0.85), rgba(7, 9, 10, 0.7));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  font-size: 1.25rem;
+}
+
+.logo .accent {
+  color: var(--accent);
+  margin-left: 6px;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 24px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+/* Герой секция */
+.hero {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: contrast(0.9) saturate(1.05);
+  transform: scale(1.05);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 7, 10, 0.4), rgba(2, 4, 6, 0.7));
+  mix-blend-mode: overlay;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin: 0 0 12px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.lead {
+  color: rgba(205, 217, 230, 0.8);
+  margin: 0 0 24px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.hero-actions .btn {
+  margin-right: 12px;
+  margin-bottom: 8px;
+}
+
+/* Кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #061018;
+  border: none;
+  box-shadow: 0 8px 25px rgba(123, 97, 255, 0.2);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(123, 97, 255, 0.3);
+}
+
+.btn.ghost {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  opacity: 0.9;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn.ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Секция викторины */
+.quiz-section {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  margin-top: -80px;
+  position: relative;
+  z-index: 10;
+}
+
+.quiz-card {
+  padding: 28px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  box-shadow: 0 8px 40px rgba(2, 6, 23, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Прогресс бар */
+.progress {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.6s ease;
+  border-radius: 999px;
+}
+
+/* Вопросы и ответы */
+.question-wrap h2 {
+  margin: 0 0 16px;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.answers {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.answers li {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.3s ease;
+  min-height: 60px;
+}
+
+.answers li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.answers li.selected {
+  outline: 2px solid rgba(0, 224, 255, 0.25);
+  box-shadow: 0 8px 25px rgba(0, 224, 255, 0.1);
+  background: rgba(0, 224, 255, 0.05);
+}
+
+.answers li.correct {
+  background: linear-gradient(90deg, rgba(0, 224, 255, 0.1), rgba(123, 97, 255, 0.07));
+  border: 1px solid rgba(0, 224, 255, 0.2);
+}
+
+.answers li.incorrect {
+  background: linear-gradient(90deg, rgba(255, 80, 80, 0.08), rgba(255, 80, 80, 0.04));
+  border: 1px solid rgba(255, 80, 80, 0.15);
+}
+
+.quiz-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* Карточка счета */
+.score-card {
+  padding: 24px;
+  border-radius: 16px;
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+/* Галерея */
+.gallery {
+  margin-top: 60px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.grid figure {
+  margin: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.grid figure:hover {
+  transform: translateY(-5px);
+}
+
+.grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.grid figure:hover img {
+  transform: scale(1.05);
+}
+
+.grid figcaption {
+  padding: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* О секции */
+.about {
+  margin-top: 40px;
+  padding: 28px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Футер */
+.site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 28px 0;
+  margin-top: 60px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Адаптив для планшетов */
+@media (max-width: 900px) {
+  .quiz-section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .hero {
+    height: 320px;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .score-card {
+    position: static;
+    order: 2;
+  }
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 600px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .site-header {
+    padding: 8px 0;
+  }
+  
+  .header-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .nav {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+  
+  .nav a {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  
+  .hero {
+    height: 280px;
+    text-align: center;
+  }
+  
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+  
+  .lead {
+    font-size: 0.95rem;
+  }
+  
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .hero-actions .btn {
+    margin: 0;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  
+  .quiz-card {
+    padding: 20px;
+    margin-top: 0;
+  }
+  
+  .question-wrap h2 {
+    font-size: 1.2rem;
+  }
+  
+  .answers li {
+    padding: 14px;
+    min-height: 54px;
+    font-size: 0.95rem;
+  }
+  
+  .quiz-actions {
+    flex-direction: column;
+  }
+  
+  .quiz-actions .btn {
+    width: 100%;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .grid img {
+    height: 180px;
+  }
+  
+  .about {
+    padding: 20px;
+    margin-top: 30px;
+  }
+  
+  /* Убираем сложные анимации на слабых устройствах */
+  @media (max-width: 360px) {
+    .answers li:hover,
+    .grid figure:hover,
+    .btn:hover {
+      transform: none;
+    }
+  }
+}
+
+/* Улучшения для сенсорных устройств */
+@media (hover: none) {
+  .answers li:hover,
+  .grid figure:hover,
+  .btn:hover {
+    transform: none;
+  }
+  
+  .answers li:active,
+  .btn:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Поддержка prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
